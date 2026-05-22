@@ -1,0 +1,47 @@
+﻿@model IEnumerable<HR.Models.ApplicationUser>
+
+@{
+    ViewBag.Title = "Kullanıcı Yönetimi";
+}
+
+<h2>Kullanıcı Yönetimi</h2>
+
+<a href="@Url.Action("Index")" class="btn btn-default">Geri Dön</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ad</th>
+        <th>Soyad</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>İşlem</th>
+    </tr>
+    @foreach (var user in Model)
+    {
+        var db2 = new HR.Models.AppDbContext();
+        var roller = db2.Roles
+            .Where(r => r.Users.Any(u => u.UserId == user.Id))
+            .Select(r => r.Name)
+            .ToList();
+        <tr>
+            <td>@user.Ad</td>
+            <td>@user.Soyad</td>
+            <td>@user.Email</td>
+            <td>@string.Join(", ", roller)</td>
+            <td>
+                @if (!roller.Contains("Admin"))
+                {
+                    <a href="@Url.Action("RolDegistir", new { userId = user.Id, rol = "Admin" })" class="btn btn-warning btn-sm">Admin Yap</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("RolDegistir", new { userId = user.Id, rol = "Kullanici" })" class="btn btn-info btn-sm">Kullanıcı Yap</a>
+                }
+                <a href="@Url.Action("KullaniciSil", new { userId = user.Id })" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Kullanıcıyı silmek istiyor musunuz?')">Sil</a>
+            </td>
+        </tr>
+    }
+</table>

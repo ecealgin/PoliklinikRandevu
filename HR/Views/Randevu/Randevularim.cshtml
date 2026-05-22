@@ -1,0 +1,42 @@
+﻿@model IEnumerable<HR.Models.Randevu>
+@{
+    ViewBag.Title = "Randevularım";
+}
+<h2>Randevularım</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz randevunuz bulunmamaktadır.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>Doktor</th>
+            <th>Tarih</th>
+            <th>Saat</th>
+            <th>Not</th>
+            <th>Durum</th>
+            <th>İptal Nedeni</th>
+            <th>İşlem</th>
+        </tr>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Doktor.Ad @r.Doktor.Soyad</td>
+                <td>@r.RandevuTarihi.ToString("dd.MM.yyyy")</td>
+                <td>@r.Saat.ToString(@"hh\:mm")</td>
+                <td>@r.Notlar</td>
+                <td>@r.Durum</td>
+                <td>@r.IptalNedeni</td>
+                <td>
+                    @if (r.Durum == "Aktif")
+                    {
+                        <a href="/Randevu/Guncelle/@r.RandevuId" class="btn btn-warning btn-sm">Güncelle</a>
+                        <a href="/Randevu/Iptal/@r.RandevuId" class="btn btn-danger btn-sm">İptal Et</a>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}
+<a href="@Url.Action("Index")" class="btn btn-primary">Yeni Randevu Al</a>

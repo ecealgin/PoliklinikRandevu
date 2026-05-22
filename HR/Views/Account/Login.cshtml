@@ -1,0 +1,29 @@
+﻿@model HR.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Giriş";
+}
+
+<div class="row">
+    <div class="col-md-4 col-md-offset-4">
+        <h2>Giriş Yap</h2>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email)
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Password)
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password)
+            </div>
+            <button type="submit" class="btn btn-primary">Giriş Yap</button>
+            <a href="@Url.Action("Register")" class="btn btn-default">Kayıt Ol</a>
+        }
+    </div>
+</div>

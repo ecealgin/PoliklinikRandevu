@@ -1,0 +1,33 @@
+﻿@model HR.Models.Doktor
+
+@{
+    ViewBag.Title = "Doktor Düzenle";
+}
+
+<h2>Doktor Düzenle</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.DoktorId)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Ad)
+        @Html.TextBoxFor(m => m.Ad, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Ad)
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Soyad)
+        @Html.TextBoxFor(m => m.Soyad, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Soyad)
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Uzmanlik)
+        @Html.TextBoxFor(m => m.Uzmanlik, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Uzmanlik)
+    </div>
+
+    <button type="submit" class="btn btn-warning">Güncelle</button>
+    <a href="@Url.Action("Index")" class="btn btn-default">Geri Dön</a>
+}

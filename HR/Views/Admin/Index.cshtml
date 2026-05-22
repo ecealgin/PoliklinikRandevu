@@ -1,0 +1,182 @@
+﻿@model IEnumerable<HR.Models.Doktor>
+
+@{
+    ViewBag.Title = "Admin Paneli";
+}
+
+<h2>Admin Paneli - Doktor Listesi</h2>
+
+<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#doktorEkleModal">+ Yeni Doktor Ekle</button>
+<a href="@Url.Action("Randevular")" class="btn btn-info">Tüm Randevuları Gör</a>
+<a href="@Url.Action("Kullanicilar")" class="btn btn-warning">Kullanıcı Yönetimi</a>
+<a href="@Url.Action("Pozisyonlar")" class="btn btn-default">Pozisyon Yönetimi</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ad</th>
+        <th>Soyad</th>
+        <th>Uzmanlık</th>
+        <th>Pozisyon</th>
+        <th>İşlemler</th>
+    </tr>
+    @foreach (var doktor in Model)
+    {
+        <tr>
+            <td>@doktor.Ad</td>
+            <td>@doktor.Soyad</td>
+            <td>@doktor.Uzmanlik</td>
+            <td>@(doktor.Pozisyon != null ? doktor.Pozisyon.Ad : "-")</td>
+            <td>
+                <a href="@Url.Action("CalismaGunleri", new { doktorId = doktor.DoktorId })" class="btn btn-info btn-sm">Çalışma Günleri</a>
+                <button type="button" class="btn btn-warning btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#doktorDuzenleModal"
+                        data-id="@doktor.DoktorId"
+                        data-ad="@doktor.Ad"
+                        data-soyad="@doktor.Soyad"
+                        data-uzmanlik="@doktor.Uzmanlik"
+                        data-pozisyonid="@doktor.PozisyonId">
+                    Düzenle
+                </button>
+                <button type="button" class="btn btn-danger btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#doktorSilModal"
+                        data-id="@doktor.DoktorId"
+                        data-ad="@doktor.Ad @doktor.Soyad">
+                    Sil
+                </button>
+            </td>
+        </tr>
+    }
+</table>
+
+<!-- Doktor Ekle Modal -->
+<div class="modal fade" id="doktorEkleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Yeni Doktor Ekle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            @using (Html.BeginForm("DoktorEkle", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Ad</label>
+                        <input type="text" name="Ad" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Soyad</label>
+                        <input type="text" name="Soyad" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Uzmanlık</label>
+                        <input type="text" name="Uzmanlik" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Pozisyon</label>
+                        <select name="PozisyonId" class="form-control">
+                            <option value="">-- Seçiniz --</option>
+                            @foreach (var p in (List<HR.Models.Pozisyon>)ViewBag.Pozisyonlar)
+                            {
+                                <option value="@p.PozisyonId">@p.Ad</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-success">Kaydet</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Doktor Düzenle Modal -->
+<div class="modal fade" id="doktorDuzenleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Doktor Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            @using (Html.BeginForm("DoktorDüzenle", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" name="DoktorId" id="duzenleDoktorId" />
+                    <div class="form-group">
+                        <label>Ad</label>
+                        <input type="text" name="Ad" id="duzenleAd" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Soyad</label>
+                        <input type="text" name="Soyad" id="dunzenleSoyad" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Uzmanlık</label>
+                        <input type="text" name="Uzmanlik" id="duzenleUzmanlik" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Pozisyon</label>
+                        <select name="PozisyonId" id="dunzenlePozisyonId" class="form-control">
+                            <option value="">-- Seçiniz --</option>
+                            @foreach (var p in (List<HR.Models.Pozisyon>)ViewBag.Pozisyonlar)
+                            {
+                                <option value="@p.PozisyonId">@p.Ad</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-warning">Güncelle</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Doktor Sil Modal -->
+<div class="modal fade" id="doktorSilModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Doktor Sil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><span id="silDoktorAd"></span> adlı doktoru silmek istiyor musunuz?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <a id="silLink" href="#" class="btn btn-danger">Sil</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        var duzenleModal = document.getElementById('doktorDuzenleModal');
+        duzenleModal.addEventListener('show.bs.modal', function (e) {
+            var btn = e.relatedTarget;
+            document.getElementById('duzenleDoktorId').value = btn.getAttribute('data-id');
+            document.getElementById('duzenleAd').value = btn.getAttribute('data-ad');
+            document.getElementById('dunzenleSoyad').value = btn.getAttribute('data-soyad');
+            document.getElementById('duzenleUzmanlik').value = btn.getAttribute('data-uzmanlik');
+            document.getElementById('dunzenlePozisyonId').value = btn.getAttribute('data-pozisyonid');
+        });
+
+        var silModal = document.getElementById('doktorSilModal');
+        silModal.addEventListener('show.bs.modal', function (e) {
+            var btn = e.relatedTarget;
+            document.getElementById('silDoktorAd').textContent = btn.getAttribute('data-ad');
+            document.getElementById('silLink').href = '/Admin/DoktorSil/' + btn.getAttribute('data-id');
+        });
+    </script>
+}

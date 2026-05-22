@@ -1,0 +1,53 @@
+﻿@{
+    ViewBag.Title = "Randevu Al";
+}
+
+<h2>@ViewBag.DoktorAd - Randevu Al</h2>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (ViewBag.Hata != null)
+{
+    <div class="alert alert-danger">@ViewBag.Hata</div>
+}
+else
+{
+    <p><strong>Tarih:</strong> @(((DateTime)ViewBag.Tarih).ToString("dd.MM.yyyy"))</p>
+
+    <h4>Boş Saatler</h4>
+
+    var bosSaatler = (List<TimeSpan>)ViewBag.BosSaatler;
+
+    if (bosSaatler.Count == 0)
+    {
+        <div class="alert alert-warning">Bu gün için boş saat kalmadı.</div>
+    }
+    else
+    {
+        foreach (var saat in bosSaatler)
+        {
+            using (Html.BeginForm("RandevuKaydet", "Randevu", FormMethod.Post, new { style = "display:inline" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="doktorId" value="@ViewBag.DoktorId" />
+                <input type="hidden" name="tarih" value="@(((DateTime)ViewBag.Tarih).ToString("yyyy-MM-dd"))" />
+                <input type="hidden" name="saat" value="@saat.ToString()" />
+                <button type="submit" class="btn btn-success btn-sm" style="margin:3px">
+                    @saat.ToString(@"hh\:mm")
+                </button>
+            }
+        }
+    }
+
+    <br />
+    <br />
+    <div class="form-group" style="max-width:400px">
+        <label>Not (İsteğe Bağlı)</label>
+        <input type="text" id="notlar" class="form-control" placeholder="Randevu notu ekleyin..." />
+    </div>
+
+    <a href="@Url.Action("Index")" class="btn btn-default">Geri Dön</a>
+}

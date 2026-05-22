@@ -1,0 +1,34 @@
+﻿@model IEnumerable<HR.Models.CalismaGunu>
+
+@{
+    ViewBag.Title = "Çalışma Günleri";
+}
+
+<h2>@ViewBag.DoktorAd - Çalışma Günleri</h2>
+
+<a href="@Url.Action("CalismaGunuEkle", new { doktorId = ViewBag.DoktorId })" class="btn btn-success">+ Gün Ekle</a>
+<a href="@Url.Action("Index")" class="btn btn-default">Geri Dön</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Gün</th>
+        <th>Başlangıç</th>
+        <th>Bitiş</th>
+        <th>Randevu Süresi (dk)</th>
+        <th>İşlem</th>
+    </tr>
+    @foreach (var gun in Model)
+    {
+        <tr>
+            <td>@gun.Gun</td>
+            <td>@gun.BaslangicSaat</td>
+            <td>@gun.BitisSaat</td>
+            <td>@gun.RandevuSuresi</td>
+            <td>
+                <a href="@Url.Action("CalismaGunuSil", new { id = gun.CalismaGunuId })" class="btn btn-danger btn-sm">Sil</a>
+            </td>
+        </tr>
+    }
+</table>

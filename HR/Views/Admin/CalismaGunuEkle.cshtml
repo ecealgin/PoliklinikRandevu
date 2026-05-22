@@ -1,0 +1,30 @@
+﻿@model HR.Models.CalismaGunu
+
+@{
+    ViewBag.Title = "Çalışma Günü Ekle";
+}
+
+<h2>Çalışma Günü Ekle</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("DoktorId", (int)ViewBag.DoktorId)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        <label>Gün</label>
+        @Html.DropDownListFor(m => m.Gun, new SelectList(Enum.GetValues(typeof(DayOfWeek))), "-- Gün Seçin --", new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        <label>Başlangıç Saati</label>
+        <input type="time" name="BaslangicSaat" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Bitiş Saati</label>
+        <input type="time" name="BitisSaat" class="form-control" required />
+    </div>
+    
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a href="javascript:history.back()" class="btn btn-default">Geri Dön</a>
+}

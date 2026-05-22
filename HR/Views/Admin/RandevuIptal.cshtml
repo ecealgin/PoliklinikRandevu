@@ -1,0 +1,25 @@
+﻿@model HR.Models.Randevu
+
+@{
+    ViewBag.Title = "Randevu İptal";
+}
+
+<h2>Randevu İptal Et</h2>
+
+<div class="alert alert-warning">
+    <strong>Doktor:</strong> @Model.Doktor.Ad @Model.Doktor.Soyad <br />
+    <strong>Tarih:</strong> @Model.RandevuTarihi.ToString("dd.MM.yyyy") <br />
+    <strong>Saat:</strong> @Model.Saat.ToString(@"hh\:mm")
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("id", Model.RandevuId)
+    <div class="form-group">
+        <label>İptal Nedeni</label>
+        <textarea name="iptalNedeni" class="form-control" rows="3" placeholder="İptal nedeninizi yazın..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-danger">İptal Et</button>
+    <a href="@Url.Action("Randevular")" class="btn btn-default">Vazgeç</a>
+}

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<HR.Models.Doktor>
+
+@{
+    ViewBag.Title = "Randevu Al";
+}
+
+<h2>Doktor Seç</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ad</th>
+        <th>Soyad</th>
+        <th>Uzmanlık</th>
+        <th>İşlem</th>
+    </tr>
+    @foreach (var doktor in Model)
+    {
+        <tr>
+            <td>@doktor.Ad</td>
+            <td>@doktor.Soyad</td>
+            <td>@doktor.Uzmanlik</td>
+            <td>
+                @using (Html.BeginForm("RandevuAl", "Randevu", FormMethod.Get))
+                {
+                    <input type="hidden" name="doktorId" value="@doktor.DoktorId" />
+                    <input type="date" name="tarih" class="form-control" style="display:inline;width:auto"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                    <button type="submit" class="btn btn-primary btn-sm">Randevu Al</button>
+                }
+            </td>
+        </tr>
+    }
+</table>

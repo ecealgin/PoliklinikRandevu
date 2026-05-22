@@ -1,0 +1,40 @@
+﻿@model IEnumerable<HR.Models.Pozisyon>
+
+@{
+    ViewBag.Title = "Pozisyon Yönetimi";
+}
+
+<h2>Pozisyon Yönetimi</h2>
+
+<a href="@Url.Action("Index")" class="btn btn-default">Geri Dön</a>
+<br />
+<br />
+
+@using (Html.BeginForm("PozisyonEkle", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="input-group" style="max-width:400px">
+        <input type="text" name="ad" class="form-control" placeholder="Pozisyon adı..." required />
+        <span class="input-group-btn">
+            <button type="submit" class="btn btn-success">+ Ekle</button>
+        </span>
+    </div>
+}
+
+<br />
+<table class="table table-bordered" style="max-width:400px">
+    <tr>
+        <th>Pozisyon</th>
+        <th>İşlem</th>
+    </tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Ad</td>
+            <td>
+                <a href="@Url.Action("PozisyonSil", new { id = p.PozisyonId })" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Silmek istiyor musunuz?')">Sil</a>
+            </td>
+        </tr>
+    }
+</table>
